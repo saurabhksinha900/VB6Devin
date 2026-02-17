@@ -1,0 +1,65 @@
+<div class="form-overlay">
+  <div class="form-card">
+    <h2 class="form-title">{{ title }}</h2>
+
+    <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <form (ngSubmit)="onSave()">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="sku">SKU:</label>
+          <div class="sku-row">
+            <input id="sku" type="text" [(ngModel)]="product.sku" name="sku" />
+            <button type="button" class="btn btn-sm btn-secondary" (click)="onGenerateSKU()">Auto</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="productName">Product Name:</label>
+        <input id="productName" type="text" [(ngModel)]="product.productName" name="productName" />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description:</label>
+        <textarea id="description" rows="3" [(ngModel)]="product.description" name="description"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category:</label>
+        <select id="category" [(ngModel)]="product.category" name="category">
+          <option *ngFor="let key of categoryKeys" [ngValue]="key">{{ categories[key] }}</option>
+        </select>
+      </div>
+
+      <div class="form-row-3">
+        <div class="form-group">
+          <label for="price">Unit Price ($):</label>
+          <input id="price" type="number" step="0.01" [(ngModel)]="product.unitPrice" name="unitPrice" />
+        </div>
+
+        <div class="form-group">
+          <label for="quantity">Qty In Stock:</label>
+          <input id="quantity" type="number" [(ngModel)]="product.quantityInStock" name="quantityInStock" />
+        </div>
+
+        <div class="form-group">
+          <label for="reorderLevel">Reorder Level:</label>
+          <input id="reorderLevel" type="number" [(ngModel)]="product.reorderLevel" name="reorderLevel" />
+        </div>
+      </div>
+
+      <div class="form-group checkbox-group" *ngIf="isEditMode">
+        <label>
+          <input type="checkbox" [(ngModel)]="product.isActive" name="isActive" />
+          Active
+        </label>
+      </div>
+
+      <div class="button-row">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
