@@ -1,0 +1,53 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px 48px;
+  width: 440px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.about-title {
+  color: #1a237e;
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.about-version {
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.about-copyright {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.about-desc {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.about-migration {
+  color: #1a237e;
+  margin-bottom: 24px;
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+}

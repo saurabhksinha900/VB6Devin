@@ -1,0 +1,20 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <h2 class="modal-title">Inventory Reports</h2>
+
+    <div class="report-type-row">
+      <label><input type="radio" [(ngModel)]="reportType" name="reportType" value="summary" /> Summary</label>
+      <label><input type="radio" [(ngModel)]="reportType" name="reportType" value="category" /> By Category</label>
+      <label><input type="radio" [(ngModel)]="reportType" name="reportType" value="lowstock" /> Low Stock Alert</label>
+      <label><input type="radio" [(ngModel)]="reportType" name="reportType" value="value" /> Inventory Value</label>
+      <button class="btn btn-primary btn-sm" (click)="onGenerate()">Generate</button>
+    </div>
+
+    <pre class="report-output">{{ reportContent }}</pre>
+
+    <div class="button-row">
+      <button class="btn btn-secondary" (click)="onClose()">Close</button>
+      <button class="btn btn-primary" (click)="onExport()">Export to File</button>
+    </div>
+  </div>
+</div>

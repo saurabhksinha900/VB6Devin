@@ -1,0 +1,22 @@
+<div class="login-container">
+  <div class="login-card">
+    <h1 class="login-title">{{ appName }}</h1>
+    <form (ngSubmit)="onLogin()" class="login-form">
+      <div class="form-group">
+        <label for="username">Username:</label>
+        <input id="username" type="text" [(ngModel)]="username" name="username" autocomplete="username" autofocus />
+      </div>
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input id="password" type="password" [(ngModel)]="password" name="password" autocomplete="current-password" />
+      </div>
+      <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+      <div class="button-row">
+        <button type="submit" class="btn btn-primary">Login</button>
+      </div>
+      <div class="login-hint">
+        <small>Demo accounts: admin/admin123, manager/manager123, clerk/clerk123</small>
+      </div>
+    </form>
+  </div>
+</div>
