@@ -1,0 +1,87 @@
+<div class="dashboard">
+  <header class="top-bar">
+    <div class="top-bar-title">{{ appName }}</div>
+    <div class="top-bar-user" *ngIf="currentUser">
+      Logged in as: <strong>{{ currentUser.fullName }}</strong> ({{ authService.getRoleName(currentUser.role) }})
+      <button class="theme-toggle" (click)="themeService.toggle()">
+        <span class="theme-icon">{{ themeService.isDark ? '\u2600\uFE0F' : '\uD83C\uDF19' }}</span>
+        {{ themeService.isDark ? 'Light' : 'Dark' }}
+      </button>
+      <button class="btn btn-sm btn-outline" (click)="onLogout()">Logout</button>
+    </div>
+  </header>
+
+  <section class="search-bar">
+    <div class="search-group">
+      <label>Search:</label>
+      <input type="text" [(ngModel)]="searchTerm" placeholder="Search by product name..." (keyup.enter)="onSearch()" />
+    </div>
+    <div class="search-group">
+      <label>Category:</label>
+      <select [(ngModel)]="selectedCategory">
+        <option [value]="0">All Categories</option>
+        <option *ngFor="let key of categoryKeys" [value]="key">{{ categories[key] }}</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" (click)="onSearch()">Search</button>
+    <button class="btn btn-secondary" (click)="onRefresh()">Refresh</button>
+  </section>
+
+  <section class="product-table-wrapper">
+    <table class="product-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>SKU</th>
+          <th>Product Name</th>
+          <th>Category</th>
+          <th class="text-right">Unit Price</th>
+          <th class="text-right">Qty In Stock</th>
+          <th class="text-right">Reorder Level</th>
+          <th class="text-right">Total Value</th>
+          <th>Status</th>
+          <th *ngIf="canEdit || canDelete">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of products"
+            [class.low-stock-row]="isLowStock(product)"
+            (dblclick)="onEditProduct(product)">
+          <td>{{ product.productId }}</td>
+          <td class="sku">{{ product.sku }}</td>
+          <td>{{ product.productName }}</td>
+          <td>{{ getCategoryName(product.category) }}</td>
+          <td class="text-right">{{ formatCurrency(product.unitPrice) }}</td>
+          <td class="text-right">{{ product.quantityInStock }}</td>
+          <td class="text-right">{{ product.reorderLevel }}</td>
+          <td class="text-right">{{ formatCurrency(getProductValue(product)) }}</td>
+          <td>
+            <span class="badge" [class.badge-danger]="isLowStock(product)" [class.badge-success]="!isLowStock(product)">
+              {{ isLowStock(product) ? 'LOW STOCK' : 'OK' }}
+            </span>
+          </td>
+          <td *ngIf="canEdit || canDelete">
+            <button *ngIf="canEdit" class="btn btn-sm btn-primary" (click)="onEditProduct(product)">Edit</button>
+            <button *ngIf="canDelete" class="btn btn-sm btn-danger" (click)="onDeleteProduct(product)">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="products.length === 0">
+          <td [attr.colspan]="canEdit || canDelete ? 10 : 9" class="empty-row">No products found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="action-bar">
+    <button *ngIf="canEdit" class="btn btn-primary" (click)="onAddProduct()">Add Product</button>
+    <button class="btn btn-secondary" (click)="onShowReport()">Reports</button>
+    <button class="btn btn-secondary" (click)="onShowAbout()">About</button>
+  </section>
+
+  <footer class="status-bar">
+    Products: {{ totalProducts }} | Total Inventory Value: {{ formatCurrency(totalInventoryValue) }} | Last Refresh: {{ lastRefresh | date:'hh:mm:ss a' }}
+  </footer>
+
+  <app-report *ngIf="showReport" (close)="onCloseReport()"></app-report>
+  <app-about *ngIf="showAbout" (close)="onCloseAbout()"></app-about>
+</div>
