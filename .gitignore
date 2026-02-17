@@ -1,0 +1,27 @@
+# VB6 compiled output
+*.exe
+*.dll
+*.ocx
+
+# VB6 temporary files
+*.vbw
+*.log
+*.tmp
+
+# Database files
+*.mdb
+*.ldb
+
+# Backup files
+*.bak
+*.~*
+
+# IDE settings
+*.scc
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Report exports
+Report_*.txt
