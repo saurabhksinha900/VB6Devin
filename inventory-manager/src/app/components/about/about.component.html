@@ -1,0 +1,17 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <h1 class="about-title">{{ appName }}</h1>
+    <p class="about-version">Version {{ appVersion }}</p>
+    <p class="about-copyright">Copyright {{ currentYear }} {{ appCompany }}</p>
+    <p class="about-desc">
+      A complete inventory management solution migrated from Visual Basic 6.0 to Angular 17.
+      Manages products, stock levels, and generates reports.
+    </p>
+    <p class="about-migration">
+      <strong>Migration:</strong> VB6 &rarr; Angular 17 + TypeScript
+    </p>
+    <div class="button-row">
+      <button class="btn btn-primary" (click)="onClose()">OK</button>
+    </div>
+  </div>
+</div>

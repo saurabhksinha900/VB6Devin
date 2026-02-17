@@ -25,3 +25,11 @@ Thumbs.db
 
 # Report exports
 Report_*.txt
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+.sass-cache/
+*.tgz
+.env
