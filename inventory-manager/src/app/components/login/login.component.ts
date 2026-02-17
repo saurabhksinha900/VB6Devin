@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { ThemeService } from '../../services/theme.service';
 import { APP_NAME } from '../../models/constants';
 
 @Component({
@@ -18,7 +19,7 @@ export class LoginComponent {
   password = '';
   errorMessage = '';
 
-  constructor(private authService: AuthService, private router: Router) {
+  constructor(private authService: AuthService, private router: Router, public themeService: ThemeService) {
     if (this.authService.isLoggedIn) {
       this.router.navigate(['/dashboard']);
     }

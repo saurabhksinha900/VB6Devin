@@ -1,17 +1,19 @@
 .dashboard {
   min-height: 100vh;
-  background: #f5f5f5;
+  background: var(--bg-primary);
   display: flex;
   flex-direction: column;
+  transition: background 0.3s;
 }
 
 .top-bar {
-  background: #1a237e;
-  color: #fff;
+  background: var(--bg-header);
+  color: var(--text-on-header);
   padding: 12px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  transition: background 0.3s;
 
   &-title {
     font-size: 1.25rem;
@@ -27,13 +29,14 @@
 }
 
 .search-bar {
-  background: #fff;
+  background: var(--bg-search);
   padding: 16px 24px;
   display: flex;
   align-items: center;
   gap: 16px;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--border-color);
   flex-wrap: wrap;
+  transition: background 0.3s;
 
   .search-group {
     display: flex;
@@ -44,17 +47,18 @@
       font-weight: 600;
       font-size: 0.9rem;
       white-space: nowrap;
+      color: var(--text-primary);
     }
 
     input, select {
       padding: 8px 12px;
-      border: 2px solid #ddd;
+      border: 2px solid var(--border-color);
       border-radius: 6px;
       font-size: 0.9rem;
 
       &:focus {
         outline: none;
-        border-color: #1a237e;
+        border-color: var(--border-focus);
       }
     }
 
@@ -77,27 +81,30 @@
 .product-table {
   width: 100%;
   border-collapse: collapse;
-  background: #fff;
+  background: var(--bg-card);
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-table);
+  transition: background 0.3s;
 
   th {
-    background: #e8eaf6;
-    color: #1a237e;
+    background: var(--bg-table-header);
+    color: var(--text-table-header);
     padding: 12px 14px;
     text-align: left;
     font-size: 0.85rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    border-bottom: 2px solid #c5cae9;
+    border-bottom: 2px solid var(--bg-table-header-border);
+    transition: background 0.3s;
   }
 
   td {
     padding: 10px 14px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--border-table);
     font-size: 0.9rem;
+    color: var(--text-primary);
   }
 
   .text-right {
@@ -107,13 +114,13 @@
   .sku {
     font-family: 'Courier New', monospace;
     font-size: 0.85rem;
-    color: #555;
+    color: var(--text-secondary);
   }
 
   .empty-row {
     text-align: center;
     padding: 40px;
-    color: #999;
+    color: var(--text-muted);
     font-style: italic;
   }
 
@@ -121,16 +128,16 @@
     transition: background 0.15s;
 
     &:hover {
-      background: #f5f5f5;
+      background: var(--bg-hover-row);
       cursor: pointer;
     }
   }
 
   .low-stock-row {
-    background: #fff3e0;
+    background: var(--bg-low-stock);
 
     &:hover {
-      background: #ffe0b2;
+      background: var(--bg-low-stock-hover);
     }
   }
 }
@@ -143,28 +150,30 @@
   text-transform: uppercase;
 
   &-success {
-    background: #e8f5e9;
-    color: #2e7d32;
+    background: var(--bg-badge-success);
+    color: var(--text-badge-success);
   }
 
   &-danger {
-    background: #fce4ec;
-    color: #c62828;
+    background: var(--bg-badge-danger);
+    color: var(--text-badge-danger);
   }
 }
 
 .action-bar {
-  background: #fff;
+  background: var(--bg-action-bar);
   padding: 12px 24px;
   display: flex;
   gap: 12px;
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--border-color);
+  transition: background 0.3s;
 }
 
 .status-bar {
-  background: #e8eaf6;
-  color: #333;
+  background: var(--bg-status-bar);
+  color: var(--text-primary);
   padding: 10px 24px;
   font-size: 0.85rem;
-  border-top: 1px solid #c5cae9;
+  border-top: 1px solid var(--bg-table-header-border);
+  transition: background 0.3s;
 }

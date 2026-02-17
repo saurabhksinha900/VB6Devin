@@ -10,6 +10,7 @@ import { User, canEditProducts, canDeleteProducts } from '../../models/user.mode
 import { ProductCategory, CATEGORY_NAMES, APP_NAME } from '../../models/constants';
 import { ReportComponent } from '../report/report.component';
 import { AboutComponent } from '../about/about.component';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -43,6 +44,7 @@ export class DashboardComponent implements OnInit {
     public inventoryService: InventoryService,
     public authService: AuthService,
     public utilityService: UtilityService,
+    public themeService: ThemeService,
     private router: Router
   ) {}
 

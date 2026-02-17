@@ -1,3 +1,91 @@
+:root {
+  --bg-primary: #f5f5f5;
+  --bg-card: #fff;
+  --bg-header: #1a237e;
+  --bg-header-hover: #0d47a1;
+  --bg-table-header: #e8eaf6;
+  --bg-table-header-border: #c5cae9;
+  --bg-search: #fff;
+  --bg-action-bar: #fff;
+  --bg-status-bar: #e8eaf6;
+  --bg-input: #fff;
+  --bg-low-stock: #fff3e0;
+  --bg-low-stock-hover: #ffe0b2;
+  --bg-hover-row: #f5f5f5;
+  --bg-error: #fce4ec;
+  --bg-badge-success: #e8f5e9;
+  --bg-badge-danger: #fce4ec;
+  --bg-btn-secondary: #e0e0e0;
+  --bg-btn-secondary-hover: #bdbdbd;
+  --bg-report-type: #f5f5f5;
+  --bg-modal-overlay: rgba(0, 0, 0, 0.5);
+  --bg-gradient-start: #1a237e;
+  --bg-gradient-end: #0d47a1;
+
+  --text-primary: #333;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --text-header: #1a237e;
+  --text-table-header: #1a237e;
+  --text-error: #c62828;
+  --text-badge-success: #2e7d32;
+  --text-badge-danger: #c62828;
+  --text-btn-secondary: #333;
+  --text-on-header: #fff;
+
+  --border-color: #ddd;
+  --border-table: #eee;
+  --border-focus: #1a237e;
+
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-card-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
+  --shadow-table: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #121212;
+  --bg-card: #1e1e1e;
+  --bg-header: #1a1a2e;
+  --bg-header-hover: #16213e;
+  --bg-table-header: #252540;
+  --bg-table-header-border: #3a3a5c;
+  --bg-search: #1e1e1e;
+  --bg-action-bar: #1e1e1e;
+  --bg-status-bar: #252540;
+  --bg-input: #2a2a2a;
+  --bg-low-stock: #3e2723;
+  --bg-low-stock-hover: #4e342e;
+  --bg-hover-row: #2a2a2a;
+  --bg-error: #4a1c1c;
+  --bg-badge-success: #1b3a1b;
+  --bg-badge-danger: #4a1c1c;
+  --bg-btn-secondary: #333;
+  --bg-btn-secondary-hover: #444;
+  --bg-report-type: #2a2a2a;
+  --bg-modal-overlay: rgba(0, 0, 0, 0.7);
+  --bg-gradient-start: #0f0f23;
+  --bg-gradient-end: #1a1a2e;
+
+  --text-primary: #e0e0e0;
+  --text-secondary: #b0b0b0;
+  --text-muted: #888;
+  --text-header: #7986cb;
+  --text-table-header: #9fa8da;
+  --text-error: #ef9a9a;
+  --text-badge-success: #81c784;
+  --text-badge-danger: #ef9a9a;
+  --text-btn-secondary: #e0e0e0;
+  --text-on-header: #e0e0e0;
+
+  --border-color: #444;
+  --border-table: #333;
+  --border-focus: #7986cb;
+
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-card-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-table: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -8,8 +96,9 @@ html, body {
   height: 100%;
   font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 16px;
-  color: #333;
-  background: #f5f5f5;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  transition: background 0.3s, color 0.3s;
 }
 
 .btn {
@@ -19,7 +108,7 @@ html, body {
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, opacity 0.2s;
+  transition: background 0.2s, opacity 0.2s, color 0.2s;
 
   &:disabled {
     opacity: 0.5;
@@ -27,15 +116,15 @@ html, body {
   }
 
   &-primary {
-    background: #1a237e;
+    background: var(--bg-header);
     color: #fff;
-    &:hover:not(:disabled) { background: #0d47a1; }
+    &:hover:not(:disabled) { background: var(--bg-header-hover); }
   }
 
   &-secondary {
-    background: #e0e0e0;
-    color: #333;
-    &:hover:not(:disabled) { background: #bdbdbd; }
+    background: var(--bg-btn-secondary);
+    color: var(--text-btn-secondary);
+    &:hover:not(:disabled) { background: var(--bg-btn-secondary-hover); }
   }
 
   &-danger {
@@ -59,4 +148,29 @@ html, body {
 
 input, select, textarea {
   font-family: inherit;
+  color: var(--text-primary);
+  background: var(--bg-input);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background 0.2s, border-color 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .theme-icon {
+    font-size: 1rem;
+  }
 }

@@ -3,6 +3,10 @@
     <div class="top-bar-title">{{ appName }}</div>
     <div class="top-bar-user" *ngIf="currentUser">
       Logged in as: <strong>{{ currentUser.fullName }}</strong> ({{ authService.getRoleName(currentUser.role) }})
+      <button class="theme-toggle" (click)="themeService.toggle()">
+        <span class="theme-icon">{{ themeService.isDark ? '\u2600\uFE0F' : '\uD83C\uDF19' }}</span>
+        {{ themeService.isDark ? 'Light' : 'Dark' }}
+      </button>
       <button class="btn btn-sm btn-outline" (click)="onLogout()">Logout</button>
     </div>
   </header>
